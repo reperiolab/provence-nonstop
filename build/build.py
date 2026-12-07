@@ -97,6 +97,11 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
  var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(a.dataset.yt)+'?autoplay=1&rel=0';f.title=t?t.textContent:'Video';
  f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
  f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';d.appendChild(f);a.replaceWith(d)});
+;/* Film trailers: the trailer button becomes an embedded YouTube player (loaded when it scrolls into view) */
+document.querySelectorAll('a.rpt[data-yt]').forEach(function(a){var d=document.createElement('div');d.style.cssText='position:relative;aspect-ratio:16/9;max-width:640px;margin-top:18px;background:#1c1524';
+ var f=document.createElement('iframe');f.loading='lazy';f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(a.dataset.yt)+'?rel=0';var h=a.closest('li,div');var t=h&&h.querySelector('h3');f.title='Trailer'+(t?': '+t.textContent:'');
+ f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0';d.appendChild(f);
+ var sm=a.querySelector('small');var c=document.createElement('p');c.className='note';c.style.marginTop='8px';c.textContent='Trailer: '+(sm?sm.textContent:'YouTube');a.replaceWith(d);d.after(c)});
 """
 ver=hashlib.sha1((js+frag+css).encode()).hexdigest()[:10]
 boot="""(function(){var P=window.FTM_PAGE;window.FTM_URLS=%s;var AL=%s;
