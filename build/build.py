@@ -172,7 +172,7 @@ for k,r in R.items():
     if k!='home':
         crumbs.append((r['h1'] or title,URLS[k]))
         ld+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":BASE+u} for i,(n,u) in enumerate(crumbs)]},ensure_ascii=False)+'</script>'
-    m=re.search(r'<img[^>]*src="([^"]+)"',r['html']);og=BASE+('/'+m.group(1).lstrip('/') if m and not m.group(1).startswith('http') else '/img/hero_reel_poster.jpg')
+    m=re.search(r'<img[^>]*src="([^"]+)"',r['html']);og=BASE+('/img/og-home.jpg' if k=='home' or not m or m.group(1).startswith('http') else '/'+m.group(1).lstrip('/'))
     e=html.escape
     doc=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
