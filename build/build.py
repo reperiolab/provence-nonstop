@@ -34,7 +34,7 @@ URLS={'home':'/','why-marseille':'/why-fly-to-marseille/','getting-here':'/fligh
 'music-french-pop':'/provence-music-festivals/french-pop-and-hip-hop/','music-top-5':'/provence-music-festivals/five-concerts-to-see/',
 'music-best-festivals':'/provence-music-festivals/best-festivals/','festival-de-nimes':'/provence-music-festivals/festival-de-nimes/',
 'marseille-nice':'/marseille-and-nice/','marseille-paris':'/marseille-and-paris/','marseille-barcelona':'/marseille-and-barcelona/','marseille-geneva':'/marseille-and-geneva/','marseille-madrid':'/marseille-and-madrid/','markets':'/provence-markets/','shopping':'/shopping-in-provence/','united':'/united-mileageplus-marseille/',
-'advisors':'/travel-advisors/','provence-by-month':'/when-to-visit-provence/','traveler-reviews':'/traveler-reviews/',
+'provence-by-month':'/when-to-visit-provence/','traveler-reviews':'/traveler-reviews/',
 'a-summer-road-trip-through-provence':'/traveler-reviews/a-summer-road-trip-through-provence/',
 'marseille-through-a-collectors-lens':'/traveler-reviews/marseille-through-a-collectors-lens/'}
 views=[v for v in re.findall(r'<section data-view="([^"]+)"',sections) if v not in('city',)]
@@ -65,7 +65,6 @@ META={
 'music':("Music festivals in Provence, summer 2027","Opera, classical, rock, jazz and electronic festivals in Provence in summer 2027, with a calendar by date and genre."),
 'markets':("Provence markets by day of the week","Which Provence markets are on each day of the week, with a map."),
 'provence-by-month':("When to visit Provence: month by month","What Provence offers in each month of the year, from truffle markets in January to lavender in July and Christmas fairs in December, with average temperatures."),
-'advisors':("For travel advisors: selling the Newark to Marseille nonstop","Tools, downloads and city pages for travel advisors selling United's Newark to Marseille nonstop and Provence."),
 }
 
 def relink(h):
@@ -200,6 +199,8 @@ for k,r in R.items():
 </body></html>'''
     path=OUT+URLS[k]+'index.html';os.makedirs(os.path.dirname(path),exist_ok=True)
     open(path,'w',encoding='utf-8').write(doc);pages.append((URLS[k],title,desc))
+os.makedirs(OUT+'/travel-advisors',exist_ok=True)
+open(OUT+'/travel-advisors/index.html','w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Advisor resources and training | Provence, nonstop.</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/advisors-preview/"><link rel="canonical" href="/advisors-preview/"></head><body><p><a href="/advisors-preview/">Advisor resources and training</a></p></body></html>')
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc></url>\n' for u,_,_ in pages)+'</urlset>\n')
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\n' if NOINDEX else f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
 open(OUT+'/_headers','w').write('/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n/advisors-preview/*\n  X-Robots-Tag: noindex, nofollow\n')
