@@ -23,7 +23,8 @@ js='\n;\n'.join(m.group(1) for m in re.finditer(r'<script>(.*?)</script>',tail,r
 
 # ---------- URL map ----------
 A=json.loads(re.search(r'const A=(\[\[.*?\]\]);window\.FTM_A',js,re.S).group(1))
-slug=lambda t:re.sub(r'-+','-',re.sub(r'[^a-z0-9]+','-',t.lower())).strip('-')
+import unicodedata
+slug=lambda t:re.sub(r'-+','-',re.sub(r'[^a-z0-9]+','-',unicodedata.normalize('NFKD',t).encode('ascii','ignore').decode().lower())).strip('-')
 URLS={'home':'/','why-marseille':'/why-fly-to-marseille/','getting-here':'/flights-to-marseille/','airport':'/marseille-airport-guide/',
 'stay-and-dine':'/hotels-and-restaurants/','wellness':'/wellness-in-provence/','riviera':'/explore-provence/','read-provence':'/provence-books/',
 'watch-provence':'/provence-films/','cruises':'/cruises-from-marseille/','msc-world-asia':'/cruises-from-marseille/msc-world-asia/',
