@@ -105,14 +105,21 @@ function render(){
   h=`<span class="lab">For travel advisors</span><h1>Advisor resources and training</h1><p>This part of the site is for travel advisors. Enter the password you were given.</p>
   <form id="gate" novalidate><div class="fld"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div><p class="err" id="perr" aria-live="polite"></p><div class="row"><button type="submit" class="btn fill">Enter</button></div></form>`;
  }else if(S.view==='hub'){bar.style.width='0';
+  const blk=(act,v,img,t,d,go,st)=>`<button class="tk" data-a="${act}"${v?` data-v="${v}"`:''}><img src="img/${img}.jpg" alt=""${st?` style="${st}"`:''}><div><h3>${t}</h3><small>${d}</small><span class="go">${go}</span></div></button>`;
   h=`<span class="lab">For travel advisors</span><h1>Selling the Marseille nonstop</h1><p>The only nonstop from the United States to Provence. Daily from Newark from June 4, 2027.</p>
-  <div class="tracks"><button class="tk" data-a="vtrain"><img src="img/luberon.jpg" alt=""><div><h3>Training</h3><small>Three trainings of ten minutes: Generalist, Luxury and Cruise. Each ends with a badge.</small><span class="go">Open the training</span></div></button>
-  <button class="tk" data-a="vres"><img src="img/glory.jpg" alt="" style="object-fit:contain;background:var(--paper)"><div><h3>Resources</h3><small>Agencies on the ground, the five-star hotel list, the flight fact sheet and client material. All downloadable as PDF.</small><span class="go">Open the resources</span></div></button></div>`;
- }else if(S.view==='res'){bar.style.width='0';
-  h=`<span class="lab">For travel advisors · Resources</span><h1>Resources</h1><p>Everything here can be downloaded as a PDF.</p>
-  <h2 class="sec">Agencies on the ground</h2><div class="dl" style="border-top:0;padding-top:0"><div><small>The list below, as a PDF</small></div><a class="btn" href="pdf/agencies-on-the-ground.pdf" target="_blank" rel="noopener" download>Download PDF</a></div><p>Agencies in Provence that build private itineraries and provide drivers and guides. The first two are selected by Reperio. For the others, each line names the source.</p>${lks(DMC)}
-  <h2 class="sec">Downloads</h2>${DOCS.map(d=>`<div class="dl"><div><b>${d[0]}</b><small>${d[1]} · ${d[2]}</small></div>${d[3]?`<a class="btn" href="${d[3]}" target="_blank" rel="noopener" download>Download PDF</a>`:'<span class="soon">Coming</span>'}</div>`).join('')}
-  <h2 class="sec">To share with your clients</h2><p>Articles, a program and a book for your clients.</p>${lks(READ)}
+  <div class="tracks">${blk('vtrain','','lavender','Training','Three trainings of ten minutes: Generalist, Luxury and Cruise. Each ends with a badge.','Open the training')}
+  ${blk('vr','dmc','aix','Agencies on the ground','DMCs for private itineraries, drivers and guides, with who recommends each.','See the list')}
+  ${blk('vr','hotels','luberon','Five-star hotels','77 hotels within two hours of the airport, by drive time, with Virtuoso and Signature membership.','Get the list')}
+  ${blk('vr','flight','flight','The flight','UA600 and UA601, the aircraft, the cabins, open jaws and the airport, on one page.','Get the fact sheet')}
+  ${blk('vr','client','glory','For your clients','A brochure and email templates to send, plus articles, a program and a book.','Open','object-fit:contain;background:var(--paper)')}</div>`;
+ }else if(S.view.startsWith('r-')){bar.style.width='0';
+  const dl=d=>`<div class="dl"><div><b>${d[0]}</b><small>${d[1]} · ${d[2]}</small></div>${d[3]?`<a class="btn" href="${d[3]}" target="_blank" rel="noopener" download>Download PDF</a>`:'<span class="soon">Coming</span>'}</div>`;
+  const v=S.view.slice(2);
+  h=`<span class="lab">For travel advisors · Resources</span>`+(v==='dmc'?`<h1>Agencies on the ground</h1><div class="dl" style="border-top:0;padding-top:0"><div><small>The list below, as a PDF</small></div><a class="btn" href="pdf/agencies-on-the-ground.pdf" target="_blank" rel="noopener" download>Download PDF</a></div><p>Agencies in Provence that build private itineraries and provide drivers and guides. The first two are selected by Reperio. For the others, each line names the source.</p>${lks(DMC)}`
+  :v==='hotels'?`<h1>Five-star hotels</h1><p>Every five-star hotel within two hours of Marseille airport, sorted by drive time. The list shows which ones are Virtuoso or Signature Travel Network hotels.</p>${dl(DOCS[0])}`
+  :v==='flight'?`<h1>The flight</h1><p>One page to keep open when you quote: UA600 and UA601, the A321XLR and its cabins, open jaws, the airport and drive times.</p>${dl(DOCS[1])}`
+  :`<h1>For your clients</h1><p>Things to send.</p>${DOCS.slice(2).map(dl).join('')}<h2 class="sec">To read and watch</h2><p>Articles, a program and a book for your clients.</p>${lks(READ)}`)+
+  `
   <div class="row"><button class="btn" data-a="vhub">Back</button><button class="btn fill" data-a="vtrain">Open the training</button></div>`;
  }else if(S.step===0&&S.track&&!S.reg&&!S.skipped){
   bar.style.width='0';h=`<span class="lab">${t.name} track</span><h2>Register</h2><p>It takes 1 minute. Your name goes on your certificate. We use your email address to follow up on your training.</p>
@@ -135,7 +142,7 @@ function render(){
   h=`<span class="lab">For travel advisors</span><h1>Become a Provence, nonstop. Specialist</h1><p>Three trainings of ten minutes each. Choose the one that fits your clients. You can take the others afterwards.</p>
   <div class="tracks">${Object.entries(T).map(([k,v])=>`<button class="tk" data-a="track" data-k="${k}"><img src="img/${v.img}.jpg" alt=""><div><h3>${v.name}</h3><small>${v.blurb}</small><span class="go">Start · 10 minutes</span></div></button>`).join('')}</div>
   <ol class="steps"><li>The flight, shared by all tracks<span>3 min</span></li><li>The track lesson<span>3 min</span></li><li>Open each destination<span>2 min</span></li><li>Post the track’s carousel, now or later<span>your own time</span></li><li>Quiz of 8 questions, 6 to pass<span>2 min</span></li><li>Badge and certificate, for registered advisors</li></ol>
-  <p class="note" style="margin-top:16px">Registering takes 1 minute: your name and email address only.</p><div class="row"><button class="btn" data-a="vhub">Back</button><button class="btn" data-a="vres">Resources</button></div>`;
+  <p class="note" style="margin-top:16px">Registering takes 1 minute: your name and email address only.</p><div class="row"><button class="btn" data-a="vhub">Back</button></div>`;
  }else if(S.step===1){h=screen(CORE[S.i],S.i,CORE.length,'The flight, screen');
  }else if(S.step===2){h=screen(t.screens[S.i],S.i,t.screens.length,t.name+' lesson, screen');
  }else if(S.step===3){
@@ -172,7 +179,7 @@ function go(step){S.step=step;S.i=0;render();window.scrollTo(0,0)}
 app.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,t=S.track&&T[S.track];
  if(a==='vtrain'){S.view='train';S.track=null;go(0)}
- else if(a==='vres'||a==='vhub'){S.view=a==='vres'?'res':'hub';S.track=null;go(0)}
+ else if(a==='vr'||a==='vhub'){S.view=a==='vr'?'r-'+b.dataset.v:'hub';S.track=null;go(0)}
  else if(a==='track'){Object.assign(S,{track:b.dataset.k,seen:new Set(),open:-1,qi:0,pick:-1,score:0});if(S.reg||S.skipped)go(1);else go(0)}
  else if(a==='cdl'){document.getElementById('cdn').textContent='The files to download are coming. For now, post your own photos of Provence, or choose “I’ll do it later”.'}
  else if(a==='later'||a==='posted'){S.posted=a;const pu=document.getElementById('post');S.postUrl=pu?pu.value.trim():'';go(5)}
