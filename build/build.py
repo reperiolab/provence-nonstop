@@ -132,7 +132,7 @@ async def prerender():
             await pg.evaluate("k=>{location.hash=k}",k);await pg.wait_for_timeout(120)
             r=await pg.evaluate("""v=>{const s=document.querySelector('[data-view="'+v+'"]');if(!s||!s.classList.contains('on'))return null;
               const h1=s.querySelector('h1');const ps=[...s.querySelectorAll('p')].map(p=>p.textContent.replace(/\\s+/g,' ').trim()).filter(t=>t.length>70);
-              const qa=[...s.querySelectorAll('details')].map(d=>{const q=d.querySelector('summary'),a=d.querySelector('p');return q&&a?[q.textContent.trim(),a.textContent.replace(/\\s+/g,' ').trim()]:null}).filter(Boolean);
+              const qa=[...s.querySelectorAll('details:not(.nofaq)')].map(d=>{const q=d.querySelector('summary'),a=d.querySelector('p');return q&&a?[q.textContent.trim(),a.textContent.replace(/\\s+/g,' ').trim()]:null}).filter(Boolean);
               return {html:s.outerHTML,title:document.title,h1:h1?h1.textContent.replace(/\\s+/g,' ').trim():'',p:ps[0]||'',qa:qa,hasld:!!s.querySelector('script[type="application/ld+json"]')}}""",v)
             assert r,'view did not render: '+k
             res[k]=r
