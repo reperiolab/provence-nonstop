@@ -382,6 +382,10 @@ document.querySelectorAll('.dmband').forEach((b,k)=>{
 
 document.addEventListener('click',function(e){var b=e.target.closest('.pmchip');if(!b)return;var t=document.getElementById('pm-'+b.dataset.m);if(t)t.scrollIntoView({behavior:'smooth',block:'start'})});
 
+;
+
+(function(){var f=document.getElementById('hpf');if(!f)return;f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.hpl').forEach(function(l){l.hidden=l.dataset.k!==b.dataset.k})})})();
+
 ;(function(){var v=document.getElementById('svv');if(!v||!v.dataset.src||window.FTM_PAGE!=='home')return;
 fetch(v.dataset.src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
  v.addEventListener('loadeddata',function(){var k=function(){dispatchEvent(new Event('resize'))};var q=v.play();if(q&&q.then)q.then(function(){v.pause();k()}).catch(k);else{v.pause();k()}},{once:true});
