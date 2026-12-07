@@ -12,7 +12,11 @@ Website by Reperio Studio about United's nonstop flight from Newark to Marseille
 BASE=https://www.your-domain.com python3 build/build.py
 ```
 
-Requires Python 3 with Playwright and Chromium. Without `BASE`, the pages are built with a placeholder address and marked "noindex" so search engines ignore them.
+Requires Python 3 with Playwright and Chromium. Until the real domain is connected, build with the temporary address and keep search engines out:
+
+```
+BASE=https://provence-nonstop.louis-40b.workers.dev NOINDEX=1 python3 build/build.py
+```
 
 ## Hosting (Cloudflare Pages)
 

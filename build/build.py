@@ -6,7 +6,7 @@ Output: ../site/  (deploy this folder to any static host)"""
 import re,os,json,shutil,hashlib,html,sys,asyncio
 ROOT=os.path.dirname(os.path.abspath(__file__));SRC=os.path.join(ROOT,'..','src','page.html');OUT=os.path.join(ROOT,'..','site')
 BASE=os.environ.get('BASE','https://www.example.com').rstrip('/')
-NOINDEX='example.com' in BASE or os.environ.get('NOINDEX')=='1'  # keep search engines out until the real domain is set
+NOINDEX='example.com' in BASE or os.environ.get('NOINDEX')=='1'  # pages carry a noindex tag until the real domain is set (robots.txt stays open so link previews work)
 s=open(SRC,encoding='utf-8').read()
 
 # ---------- split the source ----------
@@ -172,7 +172,7 @@ for k,r in R.items():
     if k!='home':
         crumbs.append((r['h1'] or title,URLS[k]))
         ld+='<script type="application/ld+json">'+json.dumps({"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":i+1,"name":n,"item":BASE+u} for i,(n,u) in enumerate(crumbs)]},ensure_ascii=False)+'</script>'
-    m=re.search(r'<img[^>]*src="([^"]+)"',r['html']);og=BASE+('/img/og-home.jpg' if k=='home' or not m or m.group(1).startswith('http') else '/'+m.group(1).lstrip('/'))
+    m=re.search(r'<img[^>]*src="([^"]+)"',r['html']);og=BASE+('/img/og-home.jpg' if k=='home' or not m or m.group(1).startswith('http') or not m.group(1).endswith('.jpg') else '/'+m.group(1).lstrip('/'))
     e=html.escape
     doc=f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
@@ -189,7 +189,7 @@ for k,r in R.items():
     path=OUT+URLS[k]+'index.html';os.makedirs(os.path.dirname(path),exist_ok=True)
     open(path,'w',encoding='utf-8').write(doc);pages.append((URLS[k],title,desc))
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc></url>\n' for u,_,_ in pages)+'</urlset>\n')
-open(OUT+'/robots.txt','w').write('User-agent: *\nDisallow: /\n' if NOINDEX else f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
+open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\n' if NOINDEX else f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
 open(OUT+'/_headers','w').write('/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n')
 open(OUT+'/404.html','w',encoding='utf-8').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Provence, nonstop.</title><meta name="robots" content="noindex">{fonts}<link rel="stylesheet" href="/assets/site.css?v={ver}"></head><body>{top}<div class="band"><div class="wrap center"><h1>Page not found</h1><p style="margin:18px auto">This page has moved or does not exist.</p><div class="links" style="justify-content:center"><a class="btn fill" href="/">Go to the home page</a><a class="btn" href="{URLS["getting-here"]}">Flights to Marseille</a></div></div></div>{foot}</body></html>')
 json.dump(pages,open(os.path.join(ROOT,'pages.json'),'w'),ensure_ascii=False,indent=1)
