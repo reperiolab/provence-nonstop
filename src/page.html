@@ -671,7 +671,7 @@ a.wm:hover .wmi img{transform:scale(1.04)}.wtc.mini .wmb .more{margin-top:auto}
 </style></head>
 <body>
 <header><div class="hd">
- <div class="lang" role="group" aria-label="Language / Langue" data-noi18n><button type="button" data-l="en" aria-pressed="true" title="English"><svg viewBox="0 0 19 10" width="24" height="14" aria-hidden="true"><rect width="19" height="10" fill="#b22234"/><rect y="0.769" width="19" height="0.769" fill="#fff"/><rect y="2.308" width="19" height="0.769" fill="#fff"/><rect y="3.846" width="19" height="0.769" fill="#fff"/><rect y="5.385" width="19" height="0.769" fill="#fff"/><rect y="6.923" width="19" height="0.769" fill="#fff"/><rect y="8.462" width="19" height="0.769" fill="#fff"/><rect width="7.6" height="5.385" fill="#3c3b6e"/></svg><span>EN</span></button><button type="button" data-l="fr" aria-pressed="false" title="Français"><svg viewBox="0 0 3 2" width="21" height="14" aria-hidden="true"><rect width="1" height="2" fill="#0055a4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#ef4135"/></svg><span>FR</span></button></div><a class="brand" href="#home">Provence, nonstop.<span class="tri" aria-hidden="true"></span><span class="tag">Fly to Marseille ✈︎ MRS</span></a>
+ <div class="lang" aria-hidden="true"></div><a class="brand" href="#home">Provence, nonstop.<span class="tri" aria-hidden="true"></span><span class="tag">Fly to Marseille ✈︎ MRS</span></a>
  <div class="hr"><a class="hadv" href="#advisors">For travel advisors</a><a class="hcta" href="https://www.united.com/en/us/deals/flights-to-marseille?utm_source=flytomarseille&amp;utm_medium=referral&amp;utm_campaign=ua600" target="_blank" rel="noopener">Find your flight</a></div>
  <button type="button" class="mbtn" id="mbtn" aria-expanded="false" aria-controls="msheet"><span class="mb-l">Menu</span><span class="mb-i" aria-hidden="true"><i></i><i></i></span></button>
 </div>
@@ -2625,7 +2625,7 @@ const set=l=>{lang=l;document.documentElement.lang=l;busy=true;walk(document.bod
 mo.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
 document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(b){set(b.dataset.l)}});
 let saved=null;try{saved=localStorage.getItem('ftm-lang')}catch(e){}
-if(saved==='fr')set('fr');
+try{localStorage.removeItem('ftm-lang')}catch(e){}
 })();
 </script><script>(()=>{const b=document.getElementById('mbtn'),m=document.getElementById('msheet');if(!b)return;const lab=b.querySelector('.mb-l');
 const set=o=>{m.classList.toggle('open',o);b.setAttribute('aria-expanded',o);m.setAttribute('aria-hidden',!o);lab.textContent=o?(document.documentElement.lang==='fr'?'Fermer':'Close'):(document.documentElement.lang==='fr'?'Menu':'Menu');document.body.style.overflow=o?'hidden':''};

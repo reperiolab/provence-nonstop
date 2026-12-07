@@ -220,7 +220,7 @@ const set=l=>{lang=l;document.documentElement.lang=l;busy=true;walk(document.bod
 mo.observe(document.documentElement,{subtree:true,childList:true,characterData:true,attributes:true,attributeFilter:ATTR});
 document.addEventListener('click',e=>{const b=e.target.closest('.lang button');if(b){set(b.dataset.l)}});
 let saved=null;try{saved=localStorage.getItem('ftm-lang')}catch(e){}
-if(saved==='fr')set('fr');
+try{localStorage.removeItem('ftm-lang')}catch(e){}
 })();
 
 ;
