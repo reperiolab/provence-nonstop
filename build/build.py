@@ -77,16 +77,38 @@ assert js.count(old)==1
 js=js.replace(old,"if(window.FTM_PAGE){const b=AL[h]?AL[h][0]:h;const isV=views.includes(b)||/^from-[a-z]{3}$/.test(b);if(!h||!isV){window.__ftmT=h&&!isV?h:null;h=window.FTM_PAGE}else if(b!==window.FTM_PAGE){const u=window.FTM_URLS[b];if(u){location.href=u+(AL[h]&&AL[h][1]?'#'+h:'');return}h=window.FTM_PAGE}}let tgt=window.__ftmT||null;window.__ftmT=null;if(AL[h]){")
 js=re.sub(r'(?<![\w/.-])(img|docs)/(?=[\w${}-]+\.)',r'/\1/',js)
 frag=re.sub(r'(?<![\w/.-])(img|docs)/(?=[\w-]+\.)',r'/\1/',sections+data_blocks)
+# Hero film: the host does not serve partial file requests, so the film is fetched whole and played from memory.
+# The tag carries no src (nothing downloads on pages that do not show it); the loader below sets it on the home page.
+def novideo(h):
+    h2=h.replace('<video id="svv" src="/img/hero_reel','<video id="svv" data-src="/img/hero_reel').replace(' autoplay preload="auto"',' preload="none"')
+    return h2
+assert '<video id="svv" src="/img/hero_reel.mp4"' in frag
+frag=novideo(frag)
+a="v.src='/img/hero_reel_m.mp4'";assert js.count(a)==1;js=js.replace(a,"v.dataset.src='/img/hero_reel_m.mp4'")
+a="else window.scrollTo(0,0)}";assert js.count(a)==1;js=js.replace(a,"else if(!window.FTM_PAGE||window.__ftmUp)window.scrollTo(0,0);window.__ftmUp=1}")
+js+="""
+;(function(){var v=document.getElementById('svv');if(!v||!v.dataset.src||window.FTM_PAGE!=='home')return;
+fetch(v.dataset.src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
+ v.addEventListener('loadeddata',function(){var k=function(){dispatchEvent(new Event('resize'))};var q=v.play();if(q&&q.then)q.then(function(){v.pause();k()}).catch(k);else{v.pause();k()}},{once:true});
+ v.src=URL.createObjectURL(b);v.load()}).catch(function(){v.src=v.dataset.src})})();
+;/* YouTube: the play card becomes the player when clicked (no YouTube request before that) */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.vhero[data-yt]');if(!a||e.metaKey||e.ctrlKey)return;e.preventDefault();
+ var d=document.createElement('div');d.className=a.className;d.style.cssText=a.style.cssText;var t=a.querySelector('.vcap b');
+ var f=document.createElement('iframe');f.src='https://www.youtube-nocookie.com/embed/'+encodeURIComponent(a.dataset.yt)+'?autoplay=1&rel=0';f.title=t?t.textContent:'Video';
+ f.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';f.allowFullscreen=true;f.referrerPolicy='strict-origin-when-cross-origin';
+ f.style.cssText='position:absolute;inset:0;width:100%;height:100%;border:0;z-index:2';d.appendChild(f);a.replaceWith(d)});
+"""
 ver=hashlib.sha1((js+frag+css).encode()).hexdigest()[:10]
 boot="""(function(){var P=window.FTM_PAGE;window.FTM_URLS=%s;var AL=%s;
 function url(k){if(k===''||k==='home')return '/';if(FTM_URLS[k])return FTM_URLS[k];if(AL[k]&&FTM_URLS[AL[k]])return FTM_URLS[AL[k]]+'#'+k;return null}
 function fix(root){root.querySelectorAll('a[href^="#"]').forEach(function(a){var k=a.getAttribute('href').slice(1);var b=AL[k]||k;if(b===P)return;var u=url(k);if(u)a.setAttribute('href',u)})}
 Promise.all([fetch('/assets/sections.html?v=%s').then(function(r){return r.text()}),fetch('/assets/app.js?v=%s').then(function(r){return r.text()})]).then(function(r){
- var t=document.createElement('template');t.innerHTML=r[0];
+ var y=window.scrollY;var t=document.createElement('template');t.innerHTML=r[0];
  document.querySelectorAll('[data-view]').forEach(function(e){e.remove()});
  document.querySelector('footer').before(t.content);
  var s=document.createElement('script');s.text=r[1];document.body.appendChild(s);
  if(window.FTM_TITLE)document.title=window.FTM_TITLE;
+ if(y&&!location.hash)window.scrollTo(0,y);
  fix(document);
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="#"]');if(!a)return;var k=a.getAttribute('href').slice(1);var b=AL[k]||k;if(b===P)return;var u=url(k);if(u){e.preventDefault();location.href=u}},true);
 }).catch(function(e){console.error('site boot failed',e)});})();"""%(json.dumps(URLS,separators=(',',':')),json.dumps(AL,separators=(',',':')),ver,ver)
@@ -160,7 +182,7 @@ for k,r in R.items():
 {fonts}<link rel="stylesheet" href="/assets/site.css?v={ver}">
 {ld}</head>
 <body>
-{top}{relink(r['html'])}
+{top}{novideo(relink(r['html']))}
 {foot}
 <script>window.FTM_PAGE={json.dumps(k)};window.FTM_TITLE={json.dumps(title)};</script><script src="/assets/boot.js?v={ver}" defer></script>
 </body></html>'''

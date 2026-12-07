@@ -207,6 +207,14 @@ input,select{width:100%;min-height:48px;margin-top:6px;padding:0 12px;font:400 1
 .trintro{align-items:start;grid-template-columns:minmax(0,.75fr) minmax(0,1fr);margin-top:0}
 @media(max-width:760px){.trintro{grid-template-columns:1fr}}
 .trbook{margin:0}.trbook dt{font:400 22px/1.2 "Cormorant Garamond",Georgia,serif;margin-top:16px}.trbook dd{margin:4px 0 0;color:var(--mute)}
+.dml li{flex-wrap:wrap}
+.dml .dmth{flex:none;width:44px;height:44px;border-radius:50%;object-fit:cover;background:var(--paper)}
+.dml span.dmth{background:var(--lav);opacity:.18}
+.dml .dmw{display:none;flex:0 0 100%;margin:8px 0 4px;font-size:15px;line-height:1.5}
+.dml .dmw b{display:block;font:500 11px Jost,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--lav);margin-bottom:3px}
+.dml li.on .dmw{display:block}
+.dml{align-items:start}
+
 .well{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px 28px}
 .well h3{margin-bottom:8px}.well p{color:var(--mute);font-size:15px}.well .lab{margin-bottom:6px}
 td a{word-break:break-word}
