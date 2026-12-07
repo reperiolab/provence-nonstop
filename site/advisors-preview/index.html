@@ -184,7 +184,7 @@ const lks=a=>`<ul class="lks">${a.map(l=>`<li><small>${l[0]}</small><a href="${l
 const PWH='749b4b383e72437caf9596910c77dbdc7d02a7a6e53ac3c82ce5c0a866a31499',POLICY='2026-12-07',CONSENT='Yes, email me news about Provence, nonstop. and other Reperio offers.';
 const post=(u,b)=>fetch(u,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)}).then(r=>r.json().then(j=>({ok:r.ok&&j.ok})));
 const STEPS=['Choose a track','The flight','The lesson','The places','Your carousel','The quiz','Your badge'];
-const S={step:0,track:null,i:0,seen:new Set(),open:-1,qi:0,pick:-1,score:0,name:'',email:'',contact:false,reg:false,posted:false,postUrl:'',auth:false,view:'hub'};
+const S={step:0,track:null,i:0,seen:new Set(),open:-1,qi:0,pick:-1,score:0,name:'',email:'',contact:false,reg:false,posted:false,postUrl:'',auth:true,view:'hub',skipped:false,pending:false};
 const app=document.getElementById('app'),bar=document.getElementById('bar');
 const ph=(k,o={})=>`<div class="ph${o.tall?' tall':''}${o.map?' map':''}${o.cover?' cover':''}"><img src="img/${k}.jpg" alt="${o.cap||''}"></div><span class="cred">${[o.cap,CR[k]?'Photo: '+CR[k]:''].filter(Boolean).join(' · ')}</span>`;
 const head=(n)=>`<span class="lab">Step ${n+1} of 7 · ${STEPS[n]}${S.track?' · '+T[S.track].name+' track':''}</span>`;
@@ -211,8 +211,8 @@ function render(){
   <h2 class="sec">Downloads</h2>${DOCS.map(d=>`<div class="dl"><div><b>${d[0]}</b><small>${d[1]} · ${d[2]}</small></div>${d[3]?`<a class="btn" href="${d[3]}" target="_blank" rel="noopener" download>Download PDF</a>`:'<span class="soon">Coming</span>'}</div>`).join('')}
   <h2 class="sec">To share with your clients</h2><p>What journalists say about Marseille and Provence, a program and a book.</p>${lks(READ)}
   <div class="row"><button class="btn" data-a="vhub">Back</button><button class="btn fill" data-a="vtrain">Open the training</button></div>`;
- }else if(S.step===0&&S.track&&!S.reg){
-  bar.style.width='0';h=`<span class="lab">${t.name} track</span><h2>Sign up</h2><p>Your name goes on your certificate. We use your email address to follow up on your training.</p>
+ }else if(S.step===0&&S.track&&!S.reg&&!S.skipped){
+  bar.style.width='0';h=`<span class="lab">${t.name} track</span><h2>Register</h2><p>It takes 1 minute. Your name goes on your certificate. We use your email address to follow up on your training.</p>
   <form id="reg" novalidate><div class="fld"><label for="rn">Name</label><input id="rn" type="text" autocomplete="name" value="${S.name.replace(/"/g,'&quot;')}"></div><div class="fld"><label for="re">Email address</label><input id="re" type="email" autocomplete="email" inputmode="email" value="${S.email.replace(/"/g,'&quot;')}"></div>
   <label class="chk" for="rc"><input id="rc" type="checkbox" ${S.contact?'checked':''}><span>Yes, email me news about Provence, nonstop. and other Reperio offers. Optional. You can unsubscribe at any time.</span></label>
   <p class="err" id="rerr" aria-live="polite"></p>
@@ -227,12 +227,12 @@ function render(){
   <h3>If you live in the European Union or the United Kingdom</h3><p>We rely on your request for a certificate to handle your name and email address, and on your consent for emails about Provence, nonstop. and other Reperio offers. You can complain to your data protection authority.</p>
   <h3>If you live in California</h3><p>You have the right to know what we hold about you, to correct it and to delete it. We do not sell or share personal information. This page does not track you across other websites, so it does not change its behavior when your browser sends a Do Not Track signal.</p>
   <p class="note">Effective December 7, 2026.</p></details>
-  <div class="row"><button type="button" class="btn" data-a="home">Back</button><button type="submit" class="btn fill">Start the training</button></div></form>`;
+  <div class="row"><button type="button" class="btn" data-a="${S.pending?'regback':'home'}">Back</button><button type="submit" class="btn fill">${S.pending?'Get my certificate':'Register and start'}</button></div>${S.pending?'':'<div class="row" style="margin-top:10px"><button type="button" class="btn" data-a="skip">Skip for now</button></div><p class="note" style="margin-top:10px">You can take the training without registering. The certificate and badge need a registration.</p>'}</form>`;
  }else if(S.step===0){
   h=`<span class="lab">For travel advisors</span><h1>Become a Provence, nonstop. Specialist</h1><p>Three trainings of ten minutes each. Choose the one that fits your clients. You can take the others afterwards.</p>
   <div class="tracks">${Object.entries(T).map(([k,v])=>`<button class="tk" data-a="track" data-k="${k}"><img src="img/${v.img}.jpg" alt=""><div><h3>${v.name}</h3><small>${v.blurb}</small><span class="go">Start · 10 minutes</span></div></button>`).join('')}</div>
-  <ol class="steps"><li>The flight, shared by all tracks<span>3 min</span></li><li>The track lesson<span>3 min</span></li><li>Open each destination<span>2 min</span></li><li>Post the track’s carousel, now or later<span>your own time</span></li><li>Quiz of 8 questions, 6 to pass<span>2 min</span></li><li>Badge and certificate</li></ol>
-  <p class="note" style="margin-top:16px">Sign-up asks for your name and email address only.</p><div class="row"><button class="btn" data-a="vhub">Back</button><button class="btn" data-a="vres">Resources</button></div>`;
+  <ol class="steps"><li>The flight, shared by all tracks<span>3 min</span></li><li>The track lesson<span>3 min</span></li><li>Open each destination<span>2 min</span></li><li>Post the track’s carousel, now or later<span>your own time</span></li><li>Quiz of 8 questions, 6 to pass<span>2 min</span></li><li>Badge and certificate, for registered advisors</li></ol>
+  <p class="note" style="margin-top:16px">Registering takes 1 minute: your name and email address only.</p><div class="row"><button class="btn" data-a="vhub">Back</button><button class="btn" data-a="vres">Resources</button></div>`;
  }else if(S.step===1){h=screen(CORE[S.i],S.i,CORE.length,'The flight, screen');
  }else if(S.step===2){h=screen(t.screens[S.i],S.i,t.screens.length,t.name+' lesson, screen');
  }else if(S.step===3){
@@ -254,22 +254,23 @@ function render(){
   (done?`<p class="fb ${S.pick===q.a?'ok':'no'}" aria-live="polite">${S.pick===q.a?'Correct.':'The answer is: '+q.o[q.a]+'.'}</p><div class="row"><button class="btn fill" data-a="qnext">${S.qi+1<t.quiz.length?'Next question':'See my result'}</button></div>`:'')+`</div>`;
  }else{
   const pass=S.score>=6,d=new Date().toLocaleDateString('en-US',{year:'numeric',month:'long',day:'numeric'});
-  h=head(6)+(pass?`<h2>You passed: ${S.score} of 8</h2><p>Your certificate is below. You can correct your name.</p>
+  h=head(6)+(pass&&!S.reg?`<h2>You passed: ${S.score} of 8</h2><p>Register to receive your certificate and badge. It takes 1 minute.</p><div class="row"><button class="btn fill" data-a="regnow">Register for my certificate</button></div>`:pass?`<h2>You passed: ${S.score} of 8</h2><p>Your certificate is below. You can correct your name.</p>
   <div class="fld"><label for="nm">Name on the certificate</label><input id="nm" type="text" autocomplete="name" value="${S.name.replace(/"/g,'&quot;')}" placeholder="Your name"></div>
   <div class="cert"><svg class="seal" viewBox="0 0 132 132" role="img" aria-label="Badge"><circle cx="66" cy="66" r="63" fill="#5e4a86"/><circle cx="66" cy="66" r="55" fill="none" stroke="#fff" stroke-width="1"/><text x="66" y="50" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond,Georgia,serif" font-size="19">Provence,</text><text x="66" y="70" text-anchor="middle" fill="#fff" font-family="Cormorant Garamond,Georgia,serif" font-size="19">nonstop.</text><text x="66" y="90" text-anchor="middle" fill="#fff" font-family="Jost,Arial,sans-serif" font-size="7.2" letter-spacing="1.2">${(t.name==='Generalist'?'SPECIALIST':t.name.toUpperCase()+' SPECIALIST')}</text><text x="66" y="104" text-anchor="middle" fill="#fff" font-family="Jost,Arial,sans-serif" font-size="8.5" letter-spacing="1.6">2027</text></svg>
   <span class="lab">Certificate</span><h2>${t.badge}</h2><p class="nm" id="cn">${S.name||'Your name'}</p><p class="note">Completed the ${t.name.toLowerCase()} training on ${d}.</p><p class="note">Provence, nonstop. by Reperio Studio</p></div>${S.posted==='later'?'<p class="note" style="margin-top:14px">Your carousel is still to post. We will email you to ask for the link.</p>':''}
   <p class="note" style="margin-top:14px">Take a screenshot to keep your certificate. A PDF version is coming.</p>`
   :`<h2>${S.score} of 8</h2><p>Six correct answers are needed to pass. You can take the quiz again.</p>`)+
-  `<div class="row">${pass?'':'<button class="btn fill" data-a="retake">Take the quiz again</button>'}<button class="btn${pass?' fill':''}" data-a="home">Choose another track</button><button class="btn" data-a="vhub">Return to the advisor home</button></div>`;
+  `<div class="row">${pass?'':'<button class="btn fill" data-a="retake">Take the quiz again</button>'}<button class="btn${pass&&S.reg?' fill':''}" data-a="home">Choose another track</button><button class="btn" data-a="vhub">Return to the advisor home</button></div>`;
  }
  app.innerHTML=h;
 }
+function fin(){if(S.score>=6&&S.reg&&S.email)post('/api/advisors/complete',{email:S.email,track:{gen:'generalist',lux:'luxury',cru:'cruise'}[S.track],score:S.score,postStatus:S.posted==='posted'?'posted':'later',postUrl:S.postUrl||''}).catch(()=>{})}
 function go(step){S.step=step;S.i=0;render();window.scrollTo(0,0)}
 app.addEventListener('click',e=>{
  const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,t=S.track&&T[S.track];
  if(a==='vtrain'){S.view='train';S.track=null;go(0)}
  else if(a==='vres'||a==='vhub'){S.view=a==='vres'?'res':'hub';S.track=null;go(0)}
- else if(a==='track'){Object.assign(S,{track:b.dataset.k,seen:new Set(),open:-1,qi:0,pick:-1,score:0});if(S.reg)go(1);else go(0)}
+ else if(a==='track'){Object.assign(S,{track:b.dataset.k,seen:new Set(),open:-1,qi:0,pick:-1,score:0});if(S.reg||S.skipped)go(1);else go(0)}
  else if(a==='cdl'){document.getElementById('cdn').textContent='The files to download are coming. For now, post your own photos of Provence, or choose “I’ll do it later”.'}
  else if(a==='later'||a==='posted'){S.posted=a;const pu=document.getElementById('post');S.postUrl=pu?pu.value.trim():'';go(5)}
  else if(a==='next'){
@@ -281,11 +282,14 @@ app.addEventListener('click',e=>{
  else if(a==='place'){const i=+b.dataset.i;S.open=S.open===i?-1:i;S.seen.add(i);render();const d=app.querySelector('.det');if(d&&S.open>-1)d.scrollIntoView({block:'nearest',behavior:'smooth'})}
  else if(a==='cprev'||a==='cnext'){const c=document.getElementById('car'),w=c.querySelector('.sl').offsetWidth+12;c.scrollBy({left:a==='cnext'?w:-w,behavior:'smooth'})}
  else if(a==='pick'){S.pick=+b.dataset.i;if(S.pick===t.quiz[S.qi].a)S.score++;render()}
- else if(a==='qnext'){S.pick=-1;if(S.qi+1<t.quiz.length){S.qi++;render();window.scrollTo(0,0)}else{go(6);if(S.score>=6&&S.email)post('/api/advisors/complete',{email:S.email,track:{gen:'generalist',lux:'luxury',cru:'cruise'}[S.track],score:S.score,postStatus:S.posted==='posted'?'posted':'later',postUrl:S.postUrl||''}).catch(()=>{})}}
+ else if(a==='qnext'){S.pick=-1;if(S.qi+1<t.quiz.length){S.qi++;render();window.scrollTo(0,0)}else{go(6);fin()}}
  else if(a==='retake'){S.qi=0;S.pick=-1;S.score=0;go(5)}
- else if(a==='home'){S.track=null;go(0)}
+ else if(a==='home'){S.track=null;S.pending=false;go(0)}
+ else if(a==='skip'){S.skipped=true;go(1)}
+ else if(a==='regnow'){S.skipped=false;S.pending=true;go(0)}
+ else if(a==='regback'){S.skipped=true;S.pending=false;go(6)}
 });
-app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='gate'){const v=document.getElementById('pw').value.trim();if(!v){document.getElementById('perr').textContent='Enter the password.';return}crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(d=>{const x=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');if(x===PWH){S.auth=true;S.view='hub';try{sessionStorage.setItem('pna','1')}catch(_){}go(0)}else{document.getElementById('perr').textContent='That password is not right. Check it and try again.'}});return}if(e.target.id!=='reg')return;const n=document.getElementById('rn').value.trim(),m=document.getElementById('re').value.trim(),er=document.getElementById('rerr');S.contact=document.getElementById('rc').checked;if(!n){er.textContent='Enter your name.';document.getElementById('rn').focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){er.textContent='Enter an email address like name@agency.com.';document.getElementById('re').focus();return}S.name=n;S.email=m;const bt=e.target.querySelector('button[type=submit]');bt.disabled=true;er.textContent='';post('/api/advisors/signup',{name:n,email:m,consent:S.contact,consentText:S.contact?CONSENT:'',policyVersion:POLICY}).then(r=>{if(r.ok){S.reg=true;go(1)}else{bt.disabled=false;er.textContent='We could not save your sign-up. Please try again.'}}).catch(()=>{bt.disabled=false;er.textContent='We could not save your sign-up. Check your connection and try again.'})});
+app.addEventListener('submit',e=>{e.preventDefault();if(e.target.id==='gate'){const v=document.getElementById('pw').value.trim();if(!v){document.getElementById('perr').textContent='Enter the password.';return}crypto.subtle.digest('SHA-256',new TextEncoder().encode(v)).then(d=>{const x=[...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,'0')).join('');if(x===PWH){S.auth=true;S.view='hub';try{sessionStorage.setItem('pna','1')}catch(_){}go(0)}else{document.getElementById('perr').textContent='That password is not right. Check it and try again.'}});return}if(e.target.id!=='reg')return;const n=document.getElementById('rn').value.trim(),m=document.getElementById('re').value.trim(),er=document.getElementById('rerr');S.contact=document.getElementById('rc').checked;if(!n){er.textContent='Enter your name.';document.getElementById('rn').focus();return}if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m)){er.textContent='Enter an email address like name@agency.com.';document.getElementById('re').focus();return}S.name=n;S.email=m;const bt=e.target.querySelector('button[type=submit]');bt.disabled=true;er.textContent='';post('/api/advisors/signup',{name:n,email:m,consent:S.contact,consentText:S.contact?CONSENT:'',policyVersion:POLICY}).then(r=>{if(r.ok){S.reg=true;if(S.pending){S.pending=false;go(6);fin()}else go(1)}else{bt.disabled=false;er.textContent='We could not save your sign-up. Please try again.'}}).catch(()=>{bt.disabled=false;er.textContent='We could not save your sign-up. Check your connection and try again.'})});
 app.addEventListener('input',e=>{if(e.target.id==='nm'){S.name=e.target.value;const c=document.getElementById('cn');if(c)c.textContent=S.name||'Your name'}});
 app.addEventListener('keydown',e=>{if(e.target.id==='car'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){e.preventDefault();const c=e.target,w=c.querySelector('.sl').offsetWidth+12;c.scrollBy({left:e.key==='ArrowRight'?w:-w,behavior:'smooth'})}});
 try{if(sessionStorage.getItem('pna')==='1')S.auth=true}catch(_){}
