@@ -1,9 +1,19 @@
 {
   "name": "provence-nonstop",
   "compatibility_date": "2026-12-03",
+  "main": "worker/index.js",
   "assets": {
     "directory": "site",
+    "binding": "ASSETS",
     "not_found_handling": "404-page",
-    "html_handling": "auto-trailing-slash"
-  }
+    "html_handling": "auto-trailing-slash",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "provence-nonstop-advisors",
+      "database_id": "6c53a863-7e9b-4185-b4c7-734eb03a8d20"
+    }
+  ]
 }

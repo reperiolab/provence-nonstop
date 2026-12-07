@@ -150,7 +150,7 @@ R=asyncio.run(prerender())
 # ---------- write the site ----------
 os.makedirs(OUT,exist_ok=True)
 for n in os.listdir(OUT):
-    if n in('img','docs'): continue
+    if n in('img','docs','advisors-preview'): continue  # advisors-preview is a hand-built page, not made by this script
     q=os.path.join(OUT,n);shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
 os.makedirs(OUT+'/assets')
 open(OUT+'/assets/site.css','w',encoding='utf-8').write(re.sub(r'(?<![\w/.-])img/(?=[\w-]+\.)','/img/',css))
@@ -202,7 +202,7 @@ for k,r in R.items():
     open(path,'w',encoding='utf-8').write(doc);pages.append((URLS[k],title,desc))
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc></url>\n' for u,_,_ in pages)+'</urlset>\n')
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\n' if NOINDEX else f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
-open(OUT+'/_headers','w').write('/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n')
+open(OUT+'/_headers','w').write('/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n/advisors-preview/*\n  X-Robots-Tag: noindex, nofollow\n')
 open(OUT+'/404.html','w',encoding='utf-8').write(f'<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found | Provence, nonstop.</title><meta name="robots" content="noindex">{fonts}<link rel="stylesheet" href="/assets/site.css?v={ver}"></head><body>{top}<div class="band"><div class="wrap center"><h1>Page not found</h1><p style="margin:18px auto">This page has moved or does not exist.</p><div class="links" style="justify-content:center"><a class="btn fill" href="/">Go to the home page</a><a class="btn" href="{URLS["getting-here"]}">Flights to Marseille</a></div></div></div>{foot}</body></html>')
 json.dump(pages,open(os.path.join(ROOT,'pages.json'),'w'),ensure_ascii=False,indent=1)
 print(len(pages),'pages written to',os.path.abspath(OUT),'| base',BASE)
