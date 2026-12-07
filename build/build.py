@@ -33,7 +33,7 @@ URLS={'home':'/','why-marseille':'/why-fly-to-marseille/','getting-here':'/fligh
 'music-rock':'/provence-music-festivals/rock/','music-jazz-soul':'/provence-music-festivals/jazz-and-soul/','music-electronic':'/provence-music-festivals/electronic/',
 'music-french-pop':'/provence-music-festivals/french-pop-and-hip-hop/','music-top-5':'/provence-music-festivals/five-concerts-to-see/',
 'music-best-festivals':'/provence-music-festivals/best-festivals/','festival-de-nimes':'/provence-music-festivals/festival-de-nimes/',
-'marseille-nice':'/marseille-and-nice/','marseille-paris':'/marseille-and-paris/','marseille-barcelona':'/marseille-and-barcelona/','marseille-geneva':'/marseille-and-geneva/','markets':'/provence-markets/','shopping':'/shopping-in-provence/','united':'/united-mileageplus-marseille/',
+'marseille-nice':'/marseille-and-nice/','marseille-paris':'/marseille-and-paris/','marseille-barcelona':'/marseille-and-barcelona/','marseille-geneva':'/marseille-and-geneva/','marseille-madrid':'/marseille-and-madrid/','markets':'/provence-markets/','shopping':'/shopping-in-provence/','united':'/united-mileageplus-marseille/',
 'advisors':'/travel-advisors/','provence-by-month':'/when-to-visit-provence/','traveler-reviews':'/traveler-reviews/',
 'a-summer-road-trip-through-provence':'/traveler-reviews/a-summer-road-trip-through-provence/',
 'marseille-through-a-collectors-lens':'/traveler-reviews/marseille-through-a-collectors-lens/'}
@@ -53,6 +53,7 @@ META={
 'is-marseille-safe':("Is Marseille safe? Crime statistics and travel advice for 2027","Is Marseille safe for American tourists? Homicide rates compared with U.S. cities, the fall in drug-related violence, and practical advice for visitors."),
 'marseille-paris':("Provence and Paris in one trip: fly into Marseille, home from Paris","Fly United nonstop from Newark to Marseille, take the high-speed train to Paris in just over 3 hours, and fly home from Paris. How to book it as one multi-city trip."),
 'marseille-barcelona':("Provence and Barcelona in one trip: fly into Marseille, home from Barcelona","Fly United nonstop from Newark to Marseille, take the direct high-speed train to Barcelona, and fly home from Barcelona. How to book it as one multi-city trip."),
+'marseille-madrid':("Provence and Madrid in one trip: fly into Marseille, home from Madrid","Fly United nonstop from Newark to Marseille, take the direct high-speed train to Madrid by way of Barcelona, and fly home from Madrid. How to book it as one multi-city trip."),
 'marseille-geneva':("Provence and Geneva in one trip: fly into Marseille, home from Geneva","Fly United nonstop from Newark to Marseille, travel by train to Geneva and the Alps, and fly home from Geneva. How to book it as one multi-city trip."),
 'why-marseille':("Why fly to Marseille for Provence","Marseille Provence Airport is 30 minutes from Aix-en-Provence and an hour from the Luberon. Why it is the closest gateway to Provence from the United States."),
 'airport':("Marseille Provence Airport (MRS) guide: arrivals, departures, transport","Step-by-step guide to arriving at and departing from Marseille Provence Airport: passport control, bags, taxis, trains, lounges and the flight to the United States."),
