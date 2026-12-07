@@ -336,7 +336,19 @@ document.querySelectorAll('.mzg .pk').forEach(b=>b.addEventListener('click',()=>
 (function(){
 const D=JSON.parse(document.getElementById('dm-data').textContent),mq=window.matchMedia('(max-width:760px)');
 const R=30,off={r:[1,0],l:[-1,0],t:[0,-1],b:[0,1]};
+function drawM(svg){
+ const W=500,H=650,a=[200,410],r=30,MP={Marseille:[245,500],'Aix-en-Provence':[300,350],Cassis:[345,545],Luberon:[240,245],Arles:[75,305],Avignon:[150,185],'Pont du Gard':[62,140],Camargue:[62,440],Cannes:[440,455],'Saint-Tropez':[438,562],'French Alps':[330,80],Nice:[445,345],'Verdon Gorge':[405,235]};
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);
+ let h='<rect class="land" width="'+W+'" height="'+H+'"/><path class="sea" d="M0,472C60,492 150,470 200,502S300,566 380,606C430,618 474,566 482,472S490,330 500,300L500,650L0,650Z"/><text class="dmsea" x="150" y="618" text-anchor="middle">Mediterranean Sea</text><text class="dmname" x="18" y="34">Paris</text><text class="dmtime" x="18" y="53">3 h by TGV</text>';
+ let defs='',g='',ln='';
+ D.p.forEach((p,i)=>{const n=i+1,q=MP[p[0]];if(!q)return;const x=q[0],y=q[1];ln+='<line class="dmline" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+x+'" y2="'+y+'"/>';
+  if(p[4]){const id='dmm'+(svg.dataset.k||'')+n;defs+='<clipPath id="'+id+'"><circle cx="'+x+'" cy="'+y+'" r="'+r+'"/></clipPath>';
+   g+='<g data-i="'+n+'"><image href="'+p[4]+'" x="'+(x-r)+'" y="'+(y-r)+'" width="'+2*r+'" height="'+2*r+'" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+id+')"/><circle class="dmring" cx="'+x+'" cy="'+y+'" r="'+r+'"/><text class="dmname" x="'+x+'" y="'+(y+r+18)+'" text-anchor="middle">'+p[0]+'</text><text class="dmtime" x="'+x+'" y="'+(y+r+35)+'" text-anchor="middle">'+p[3]+'</text></g>'}
+  else g+='<g data-i="'+n+'"><circle class="dmdot" cx="'+x+'" cy="'+y+'" r="8"/><text class="dmname" x="'+(x+16)+'" y="'+(y-1)+'">'+p[0]+'</text><text class="dmtime" x="'+(x+16)+'" y="'+(y+17)+'">'+p[3]+'</text></g>'});
+ svg.innerHTML=h+ln+'<defs>'+defs+'</defs>'+g+'<circle class="dmap" cx="'+a[0]+'" cy="'+a[1]+'" r="19"/><text class="dmapt" x="'+a[0]+'" y="'+(a[1]+4)+'" text-anchor="middle">MRS</text>';
+}
 function draw(svg,small){
+ if(small)return drawM(svg);
  const cy=svg.dataset.crop==='1'?236:0;svg.setAttribute('viewBox','0 '+cy+' '+D.W+' '+(D.H-cy));
  const a=D.mrs;let h='<rect class="sea" width="'+D.W+'" height="'+D.H+'"/><path class="land" d="'+D.land+'"/>';
  h+='<text class="dmsea" x="200" y="'+(D.H-36)+'" text-anchor="middle"'+(small?' style="font-size:30px"':'')+'>Mediterranean Sea</text>';
@@ -358,7 +370,7 @@ function draw(svg,small){
 }
 document.querySelectorAll('.dmband').forEach((b,k)=>{
  const svg=b.querySelector('.dmsvg'),ol=b.querySelector('.dml');svg.dataset.k=k;
- const fig=svg.parentNode;const go=()=>{svg.dataset.crop=mq.matches?'1':'0';draw(svg,false)};go();mq.addEventListener('change',go);
+ const fig=svg.parentNode;const go=()=>{svg.dataset.crop='0';draw(svg,mq.matches)};go();mq.addEventListener('change',go);
  if('IntersectionObserver' in window){const io=new IntersectionObserver(en=>{if(en[0].isIntersecting){if(fig.scrollWidth>fig.clientWidth)fig.scrollLeft=Math.max(0,D.mrs[0]/D.W*fig.scrollWidth-fig.clientWidth*.42);io.disconnect()}});io.observe(fig)}
  function sel(i){b.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('on',e.dataset.i===i&&!(e.tagName==='LI'&&e.classList.contains('on'))));const g=svg.querySelector('g[data-i="'+i+'"]'),l=ol.querySelector('li[data-i="'+i+'"]');if(g&&l)g.classList.toggle('on',l.classList.contains('on'))}
  ol.addEventListener('click',e=>{if(e.target.closest('a'))return;const li=e.target.closest('li');if(li)sel(li.dataset.i)});
