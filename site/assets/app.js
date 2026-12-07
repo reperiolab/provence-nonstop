@@ -337,13 +337,13 @@ document.querySelectorAll('.mzg .pk').forEach(b=>b.addEventListener('click',()=>
 const D=JSON.parse(document.getElementById('dm-data').textContent),mq=window.matchMedia('(max-width:760px)');
 const R=30,off={r:[1,0],l:[-1,0],t:[0,-1],b:[0,1]};
 function draw(svg,small){
- svg.setAttribute('viewBox','0 0 '+D.W+' '+D.H);
+ const cy=svg.dataset.crop==='1'?236:0;svg.setAttribute('viewBox','0 '+cy+' '+D.W+' '+(D.H-cy));
  const a=D.mrs;let h='<rect class="sea" width="'+D.W+'" height="'+D.H+'"/><path class="land" d="'+D.land+'"/>';
  h+='<text class="dmsea" x="200" y="'+(D.H-36)+'" text-anchor="middle"'+(small?' style="font-size:30px"':'')+'>Mediterranean Sea</text>';
  D.p.forEach(p=>{h+='<line class="dmline" x1="'+a[0]+'" y1="'+a[1]+'" x2="'+p[1]+'" y2="'+p[2]+'"/>'});
- if(!small)h+='<text class="dmname" x="40" y="52">Paris</text><text class="dmtime" x="40" y="71">3 h by TGV, to the north</text>';
+ if(!small){const px=cy?330:40,py=cy?cy+30:52;h+='<text class="dmname" x="'+px+'" y="'+py+'">Paris</text><text class="dmtime" x="'+px+'" y="'+(py+19)+'">3 h by TGV, to the north</text>'}
  let defs='',g='';
- D.p.forEach((p,i)=>{const n=i+1,x=p[1],y=p[2];
+ D.p.forEach((p,i)=>{const n=i+1;let x=p[1],y=p[2];if(cy&&y<cy+30){const yy=cy+34;x=a[0]+(x-a[0])*((yy-a[1])/(y-a[1]));y=yy}
   if(small){g+='<g data-i="'+n+'" class="dmnum"><circle cx="'+x+'" cy="'+y+'" r="23"/><text x="'+x+'" y="'+(y+9.5)+'" text-anchor="middle">'+n+'</text></g>';return}
   const r=p[4]?R:8,o=off[p[5]],gap=r+12;let m;
   if(p[4]){const id='dmc'+(svg.dataset.k||'')+n;defs+='<clipPath id="'+id+'"><circle cx="'+x+'" cy="'+y+'" r="'+R+'"/></clipPath>';
@@ -358,7 +358,8 @@ function draw(svg,small){
 }
 document.querySelectorAll('.dmband').forEach((b,k)=>{
  const svg=b.querySelector('.dmsvg'),ol=b.querySelector('.dml');svg.dataset.k=k;
- const go=()=>draw(svg,mq.matches);go();mq.addEventListener('change',go);
+ const fig=svg.parentNode;const go=()=>{svg.dataset.crop=mq.matches?'1':'0';draw(svg,false)};go();mq.addEventListener('change',go);
+ if('IntersectionObserver' in window){const io=new IntersectionObserver(en=>{if(en[0].isIntersecting){if(fig.scrollWidth>fig.clientWidth)fig.scrollLeft=Math.max(0,D.mrs[0]/D.W*fig.scrollWidth-fig.clientWidth*.42);io.disconnect()}});io.observe(fig)}
  function sel(i){b.querySelectorAll('[data-i]').forEach(e=>e.classList.toggle('on',e.dataset.i===i&&!(e.tagName==='LI'&&e.classList.contains('on'))));const g=svg.querySelector('g[data-i="'+i+'"]'),l=ol.querySelector('li[data-i="'+i+'"]');if(g&&l)g.classList.toggle('on',l.classList.contains('on'))}
  ol.addEventListener('click',e=>{if(e.target.closest('a'))return;const li=e.target.closest('li');if(li)sel(li.dataset.i)});
  svg.addEventListener('click',e=>{const t=e.target.closest('[data-i]');if(t){const li=ol.querySelector('li[data-i="'+t.dataset.i+'"]');if(li&&li.classList.contains('on'))return;sel(t.dataset.i);li&&li.scrollIntoView({block:'center',behavior:'smooth'})}});
