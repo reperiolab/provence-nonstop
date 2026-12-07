@@ -49,6 +49,7 @@ AL=dict(re.findall(r"'?([\w-]+)'?:\['([\w-]+)'",re.search(r'const AL=\{(.*?)\};'
 META={
 'home':("Provence, nonstop. | United's daily flight from Newark to Marseille (MRS)",home_desc.replace(' an open jaw home from Nice','a return from Nice').replace('with Polaris suites on','on')),
 'getting-here':("Flights to Marseille, Provence (MRS) from 90 US and Canadian cities","Find the best way from your home airport to Marseille Provence: United's nonstop from Newark, connections from 90 cities, trains, cars and drivers on arrival."),
+'painters-of-provence':("The painters of Provence: Cézanne, Van Gogh and where to see them","Paintings of Provence by Van Gogh, Cézanne, Signac and Cross in 18 U.S. cities, and the places in Aix, Arles, Saint-Rémy and Saint-Tropez where they were painted."),
 'why-marseille':("Why fly to Marseille for Provence","Marseille Provence Airport is 30 minutes from Aix-en-Provence and an hour from the Luberon. Why it is the closest gateway to Provence from the United States."),
 'airport':("Marseille Provence Airport (MRS) guide: arrivals, departures, transport","Step-by-step guide to arriving at and departing from Marseille Provence Airport: passport control, bags, taxis, trains, lounges and the flight to the United States."),
 'stay-and-dine':("Five-star hotels and MICHELIN Star restaurants in Provence","Where to stay and eat in Provence and on the Riviera, with drive times from Marseille Provence Airport."),

@@ -55,6 +55,7 @@ function city(code){const a=A.find(x=>x[0]===code);const nm=a[1].replace(' / New
  <details><summary>Is there a nonstop from ${esc(nm)} to Marseille?</summary><p>${a[0]==='EWR'?'Yes, daily from Newark from June 4, 2027 on UA600.':'The nonstop is from Newark. From '+esc(nm)+', connect once on United at Newark onto UA600, daily from June 4, 2027.'}</p></details>
  <details><summary>How long is the trip from ${esc(nm)} to Provence?</summary><p>${a[0]==='EWR'?'About 8 hours 10 minutes in the air, overnight.':'One United connection at Newark, then about 8 hours 10 minutes overnight to Marseille.'}</p></details>
  <details><summary>When should I arrive at Newark?</summary><p>${a[0]==='EWR'?'Be at Newark by about 4:20 pm.':'Choose a United flight that lands at Newark by mid-afternoon to connect onto the 6:20 pm departure.'}</p></details>`;
+ if(typeof cyArt==='function')cyArt(a[0]);
  let ld=document.getElementById('cyld');if(!ld){ld=document.createElement('script');ld.type='application/ld+json';ld.id='cyld';document.head.appendChild(ld)}
  ld.textContent=JSON.stringify({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[...$('cy-faq').querySelectorAll('details')].map(d=>({"@type":"Question","name":d.querySelector('summary').textContent,"acceptedAnswer":{"@type":"Answer","text":d.querySelector('p').textContent}}))});
  const s=$('cymap');s.setAttribute('viewBox',`0 0 ${M.RW} ${M.RH}`);const e=M.ap.EWR,p=M.ap[a[0]];
@@ -385,6 +386,20 @@ document.addEventListener('click',function(e){var b=e.target.closest('.pmchip');
 ;
 
 (function(){var f=document.getElementById('hpf');if(!f)return;f.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;f.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});document.querySelectorAll('.hpl').forEach(function(l){l.hidden=l.dataset.k!==b.dataset.k})})})();
+
+;
+
+function cyArt(code){const el=document.getElementById('cy-art');if(!el)return;const CC={EWR:['New York'],BOS:['Boston'],ORD:['Chicago'],DFW:['Dallas','Fort Worth'],DTW:['Detroit'],IAH:['Houston'],IND:['Indianapolis'],JAX:['Jacksonville'],LAX:['Los Angeles'],MEM:['Memphis'],PHL:['Philadelphia'],PHX:['Phoenix'],SAT:['San Antonio'],SFO:['San Francisco'],SEA:['Seattle'],IAD:['Washington'],DCA:['Washington']}[code];
+ if(!CC){el.innerHTML='';return}
+ const D=JSON.parse(document.getElementById('art-data').textContent),q=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const fs=CC.flatMap(c=>D.f[c]||[]),ws=D.i.filter(x=>CC.includes(x[0])),city=CC[0];
+ const TOP=/Starry Night|Sunflowers|Bonaventure|Sainte-Victoire/,rest=ws.filter(x=>!fs.some(f=>f.u===x[5])).sort((x,y)=>TOP.test(y[3])-TOP.test(x[3])),show=rest.slice(0,fs.length?4:6);
+ const li=show.map(x=>`<li><a href="${q(x[5])}" target="_blank" rel="noopener">${q(x[2])}, <i>${q(x[3])}</i></a>${x[4]?', '+q(x[4]):''}<span>${q(x[1])}${CC.length>1?', '+q(x[0]):''}</span></li>`).join('');
+ const h=fs.length?`See it at ${q(fs[0].ms)}, then see the place in Provence`:`Provence paintings in ${q(city)}`;
+ const lead=`${ws.length===1?'One painting':ws.length+' paintings'} of Provence ${ws.length===1?'is':'are'} in museum collections in ${q(CC.join(' and '))}. The places they show are within two hours of Marseille airport.`;
+ const figs=fs.map(f=>`<div><figure><img src="/img/art-${f.k}.webp" width="${f.w}" height="${f.h}" alt="${q(f.a)}, ${q(f.t)}, ${q(f.d)}" loading="lazy"><figcaption>${f.cr}</figcaption></figure><h3>${q(f.a)}, <i>${q(f.t)}</i>, ${q(f.d)}</h3><p class="ptm"><a href="${q(f.u)}" target="_blank" rel="noopener">${q(f.m)}</a>. ${q(f.pl)} is ${q(f.dr)}.</p><p>${q(f.tx)}</p></div>`).join('');
+ el.innerHTML=`<div class="cya"><span class="lab">Painters of Provence</span><h2>${h}</h2><p style="max-width:62ch">${lead}</p>${figs?`<div class="cyag">${figs}</div>`:''}${li?`<h3 style="font-size:18px;margin:18px 0 8px">${fs.length?'Also in '+q(city):'In the collections'}</h3><ul class="ptl">${li}</ul>`:''}<p class="note" style="margin-top:12px">Listed as part of each museum's collection; check the museum's page to confirm a work is on view.</p><div class="links" style="margin-top:18px"><a class="btn" href="#painters-of-provence">The painters of Provence${rest.length>show.length?': all '+ws.length+' paintings in '+q(city):''}</a></div></div>`}
+{const on=document.querySelector('[data-view="city"].on');if(on){const m=document.getElementById('cy-lab').textContent.match(/\(([A-Z]{3})\)/);if(m)cyArt(m[1])}}
 
 ;(function(){var v=document.getElementById('svv');if(!v||!v.dataset.src||window.FTM_PAGE!=='home')return;
 fetch(v.dataset.src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
