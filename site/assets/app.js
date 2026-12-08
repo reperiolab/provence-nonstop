@@ -401,6 +401,12 @@ function cyArt(code){const el=document.getElementById('cy-art');if(!el)return;co
  el.innerHTML=`<div class="cya"><span class="lab">Painters of Provence</span><h2>${h}</h2><p style="max-width:62ch">${lead}</p>${figs?`<div class="cyag">${figs}</div>`:''}${li?`<h3 style="font-size:18px;margin:18px 0 8px">${fs.length?'Also in '+q(city):'In the collections'}</h3><ul class="ptl">${li}</ul>`:''}<p class="note" style="margin-top:12px">Listed as part of each museum's collection; check the museum's page to confirm a work is on view.</p><div class="links" style="margin-top:18px"><a class="btn" href="#painters-of-provence">The painters of Provence${rest.length>show.length?': all '+ws.length+' paintings in '+q(city):''}</a></div></div>`}
 {const on=document.querySelector('[data-view="city"].on');if(on){const m=document.getElementById('cy-lab').textContent.match(/\(([A-Z]{3})\)/);if(m)cyArt(m[1])}}
 
+;
+
+(function(){const f=document.getElementById('fcta');if(!f)return;const h=document.querySelector('header .hcta');
+ function upd(){const hidden=!h||h.offsetParent===null||h.getBoundingClientRect().width===0;f.classList.toggle('need',hidden);f.classList.toggle('show',hidden&&scrollY>500&&!document.documentElement.classList.contains('mo')&&!document.body.classList.contains('mo'))}
+ addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setInterval(upd,1500);upd()})();
+
 ;(function(){var v=document.getElementById('svv');if(!v||!v.dataset.src||window.FTM_PAGE!=='home')return;
 fetch(v.dataset.src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
  v.addEventListener('loadeddata',function(){var k=function(){dispatchEvent(new Event('resize'))};var q=v.play();if(q&&q.then)q.then(function(){v.pause();k()}).catch(k);else{v.pause();k()}},{once:true});
