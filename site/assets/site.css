@@ -262,6 +262,7 @@ input,select{width:100%;min-height:48px;margin-top:6px;padding:0 12px;font:400 1
 .rrh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline}.rrh b{font-weight:500}.rrh span{font-size:14px;color:var(--mute)}
 .rrd{font-size:14px;color:var(--mute);margin:6px 0 0;max-width:none}.rrl .links,.uw3 .links{margin-top:12px}
 .rrx{margin-top:34px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0}.rrx summary{cursor:pointer;font:400 22px "Cormorant Garamond",Georgia,serif}
+.funfact{max-width:52ch;margin:30px auto 0;padding:18px 24px;border:1px solid var(--line);border-radius:10px;font:400 21px/1.4 "Cormorant Garamond",Georgia,serif;text-align:center}.funfact .lab{display:block;margin-bottom:6px}
 .well{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px 28px}
 .well h3{margin-bottom:8px}.well p{color:var(--mute);font-size:15px}.well .lab{margin-bottom:6px}
 td a{word-break:break-word}
