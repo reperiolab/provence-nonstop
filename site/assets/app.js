@@ -52,7 +52,7 @@ function city(code){const a=A.find(x=>x[0]===code);const nm=a[1].replace(' / New
  <div class="opt"><span class="lab">Home</span><h3>Marseille or Nice to ${esc(nm)}</h3><ul><li><b>10:30 am</b><span>UA601 Marseille to Newark, landing 1:45 pm.</span></li><li><b>or Nice</b><span>United flies Nice to Newark nonstop in summer; <a href="https://www.united.com/en/us?utm_source=flytomarseille&utm_medium=referral&utm_campaign=ua600" target="_blank" rel="noopener">check times with United</a> for your date.</span></li>${a[0]==='EWR'?'':`<li><b>2:25 to 5:45 pm</b><span>Onward from Newark to ${a[0]} on United, 40 minutes to 4 hours after UA601 lands. <a href="https://www.united.com/en/us?utm_source=flytomarseille&utm_medium=referral&utm_campaign=ua600" target="_blank" rel="noopener">Check times with United</a>.</span></li>`}</ul><div class="links"><a class="btn" href="#ua-plan">Plan the open jaw</a></div></div>
  <div class="opt"><span class="lab">Members</span><h3>MileagePlus</h3><p style="margin-top:10px;font-size:15px">Earn PQP on the whole trip, request Polaris with PlusPoints, or book with miles.</p><div class="links"><a class="btn" href="#united">For United members</a></div></div>`;
  $('cy-faq').innerHTML=`<h2 style="margin-bottom:16px">${esc(nm)} to Marseille: questions</h2>
- <details><summary>Is there a nonstop from ${esc(nm)} to Marseille?</summary><p>${a[0]==='EWR'?'Yes, daily from Newark from June 4, 2027 on UA600.':'The nonstop is from Newark. From '+esc(nm)+', connect once on United at Newark onto UA600, daily from June 4, 2027.'}</p></details>
+ <details><summary>Is there a nonstop from ${esc(nm)} to Marseille?</summary><p>${a[0]==='EWR'?'Yes, daily from Newark from June 4 to October 29, 2027, on UA600.':'The nonstop is from Newark. From '+esc(nm)+', connect once on United at Newark onto UA600, daily from June 4 to October 29, 2027.'}</p></details>
  <details><summary>How long is the trip from ${esc(nm)} to Provence?</summary><p>${a[0]==='EWR'?'About 8 hours 10 minutes in the air, overnight.':'One United connection at Newark, then about 8 hours 10 minutes overnight to Marseille.'}</p></details>
  <details><summary>When should I arrive at Newark?</summary><p>${a[0]==='EWR'?'Be at Newark by about 4:20 pm.':'Choose a United flight that lands at Newark by mid-afternoon to connect onto the 6:20 pm departure.'}</p></details>`;
  if(typeof cyArt==='function')cyArt(a[0]);
@@ -144,7 +144,7 @@ ch.addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)draw(+
 (function(){const T=Date.UTC(2027,5,4,22,20,0);/* June 4, 2027, 6:20 pm in Newark (EDT) */
  const g=id=>document.getElementById(id);if(!g('clock'))return;const p=n=>String(n).padStart(2,'0');
  function tick(){let s=Math.floor((T-Date.now())/1000);
-  if(s<=0){g('ck-lab').textContent='Now flying daily';g('ck-g').hidden=true;clearInterval(iv);return}
+  if(s<=0){g('ck-lab').textContent='Now flying daily through October 29';g('ck-g').hidden=true;clearInterval(iv);return}
   const d=Math.floor(s/86400);s-=d*86400;const h=Math.floor(s/3600);s-=h*3600;const m=Math.floor(s/60);s-=m*60;
   g('ck-d').textContent=d;g('ck-h').textContent=p(h);g('ck-m').textContent=p(m);g('ck-s').textContent=p(s)}
  const iv=setInterval(tick,1000);tick()})();

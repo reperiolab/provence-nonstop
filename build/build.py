@@ -47,7 +47,7 @@ AL=dict(re.findall(r"'?([\w-]+)'?:\['([\w-]+)'",re.search(r'const AL=\{(.*?)\};'
 
 # hand-written titles and descriptions for the main pages (others are derived from the page)
 META={
-'home':("Provence, nonstop. | United's daily flight from Newark to Marseille (MRS)",home_desc.replace(' an open jaw home from Nice','a return from Nice').replace('with Polaris suites on','on')),
+'home':("Provence, nonstop. | Newark to Marseille on United, June 4 to October 29, 2027",home_desc.replace(' an open jaw home from Nice','a return from Nice').replace('with Polaris suites on','on')),
 'getting-here':("Flights to Marseille, Provence (MRS) from 90 US and Canadian cities","Find the best way from your home airport to Marseille Provence: United's nonstop from Newark, connections from 90 cities, trains, cars and drivers on arrival."),
 'painters-of-provence':("The painters of Provence: Cézanne, Van Gogh and where to see them","Paintings of Provence by Van Gogh, Cézanne, Signac and Cross in 18 U.S. cities, and the places in Aix, Arles, Saint-Rémy and Saint-Tropez where they were painted."),
 'is-marseille-safe':("Is Marseille safe? Crime statistics and travel advice for 2027","Is Marseille safe for American tourists? Homicide rates compared with U.S. cities, the fall in drug-related violence, and practical advice for visitors."),
