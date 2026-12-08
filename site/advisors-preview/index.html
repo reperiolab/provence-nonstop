@@ -106,7 +106,7 @@ function render(){
   <form id="gate" novalidate><div class="fld"><label for="pw">Password</label><input id="pw" type="password" autocomplete="current-password"></div><p class="err" id="perr" aria-live="polite"></p><div class="row"><button type="submit" class="btn fill">Enter</button></div></form>`;
  }else if(S.view==='hub'){bar.style.width='0';
   const blk=(act,v,img,t,d,go,st)=>`<button class="tk" data-a="${act}"${v?` data-v="${v}"`:''}><img src="img/${img}.jpg" alt=""${st?` style="${st}"`:''}><div><h3>${t}</h3><small>${d}</small><span class="go">${go}</span></div></button>`;
-  h=`<span class="lab">For travel advisors</span><h1>Selling the Marseille nonstop</h1><p>The only nonstop from the United States to Provence. Daily from Newark from June 4, 2027.</p>
+  h=`<span class="lab">For travel advisors</span><h1>Selling Marseille and Provence</h1><p>The only nonstop from the United States to Provence. Daily from Newark from June 4, 2027.</p>
   <div class="tracks">${blk('vtrain','','lavender','Training','Three trainings of ten minutes: Generalist, Luxury and Cruise. Each ends with a badge.','Open the training')}
   ${blk('vr','dmc','aix','DMC list','Agencies for private itineraries, drivers and guides, with who recommends each.','See the list')}
   ${blk('vr','hotels','luberon','Five-star hotels','77 hotels within two hours of the airport, by drive time, with Virtuoso and Signature membership.','Get the list')}
