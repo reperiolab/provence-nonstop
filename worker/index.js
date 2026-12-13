@@ -7,7 +7,7 @@ const json = (body, status = 200) =>
 
 const clean = (v, max) => (typeof v === 'string' ? v.trim().slice(0, max) : '');
 const EMAIL = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const TRACKS = ['generalist', 'luxury', 'cruise'];
+const TRACKS = ['generalist', 'luxury', 'cruise', 'update'];
 
 function sameOrigin(request) {
   const origin = request.headers.get('origin');
@@ -49,7 +49,7 @@ async function complete(request, env) {
   const postStatus = b.postStatus === 'posted' ? 'posted' : 'later';
   let postUrl = clean(b.postUrl, 500);
   if (postUrl && !/^https?:\/\//i.test(postUrl)) postUrl = '';
-  if (!EMAIL.test(email) || !TRACKS.includes(track) || score < 6 || score > 8) return json({ ok: false, error: 'invalid' }, 400);
+  if (!EMAIL.test(email) || !TRACKS.includes(track) || score < (track === 'update' ? 4 : 6) || score > (track === 'update' ? 5 : 8)) return json({ ok: false, error: 'invalid' }, 400);
   const advisor = await env.DB.prepare('SELECT id FROM advisors WHERE email = ?1 AND deleted_at IS NULL').bind(email).first();
   if (!advisor) return json({ ok: false, error: 'not_signed_up' }, 404);
   await env.DB.prepare(
