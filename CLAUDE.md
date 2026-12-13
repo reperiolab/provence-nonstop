@@ -18,6 +18,7 @@ Read `EDITORIAL_GUIDELINES.md` before writing or editing any copy on this site. 
 - No Amex Fine Hotels + Resorts, no The Edit by Chase, no United Cruises or miles.
 - No hotel names in quiz questions or answers.
 - Meet & Greet does not include a car transfer.
+- The certification is called "Provence Pro" ("Become a Provence Pro"). Do not use "Specialist".
 - The page is generated from a source kept outside this repository. Do not edit `site/advisors-preview` by hand.
 
 ## Working in this repository
