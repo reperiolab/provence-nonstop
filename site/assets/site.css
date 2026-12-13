@@ -296,6 +296,7 @@ body:has(section[data-advisor].on) .hcta,body:has(section[data-advisor].on) .fct
 .avhp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.avhp img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;filter:grayscale(1);display:block}
 @media(max-width:860px){.avh{grid-template-columns:1fr;gap:26px}}
 @media(max-width:1200px){nav.nv{gap:15px;padding:0 2.5vw}nav.nv .ni .nt{letter-spacing:.08em;font-size:11.5px}}
+a.xl{color:inherit;text-decoration:underline;text-decoration-color:var(--lavl);text-underline-offset:3px;text-decoration-thickness:1px}a.xl:hover{text-decoration-color:currentColor}
 .well{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:36px 28px}
 .well h3{margin-bottom:8px}.well p{color:var(--mute);font-size:15px}.well .lab{margin-bottom:6px}
 td a{word-break:break-word}
