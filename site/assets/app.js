@@ -407,6 +407,8 @@ function cyArt(code){const el=document.getElementById('cy-art');if(!el)return;co
  function upd(){const hidden=!h||h.offsetParent===null||h.getBoundingClientRect().width===0;f.classList.toggle('need',hidden);f.classList.toggle('show',hidden&&scrollY>500&&!document.documentElement.classList.contains('mo')&&!document.body.classList.contains('mo'))}
  addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);setInterval(upd,1500);upd()})();
 
+;
+(function(){function sh(el){if(!el)return;var k=[].slice.call(el.children);for(var i=k.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=k[i];k[i]=k[j];k[j]=t}k.forEach(function(c){el.appendChild(c)})}function go(){sh(document.querySelector('.avg'));sh(document.querySelector('.avhp'))}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go()})();
 ;(function(){var v=document.getElementById('svv');if(!v||!v.dataset.src||window.FTM_PAGE!=='home')return;
 fetch(v.dataset.src).then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){
  v.addEventListener('loadeddata',function(){var k=function(){dispatchEvent(new Event('resize'))};var q=v.play();if(q&&q.then)q.then(function(){v.pause();k()}).catch(k);else{v.pause();k()}},{once:true});
