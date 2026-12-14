@@ -39,7 +39,8 @@ URLS={'home':'/','why-marseille':'/why-fly-to-marseille/','getting-here':'/fligh
 'marseille-through-a-collectors-lens':'/traveler-reviews/marseille-through-a-collectors-lens/',
 'kareem-george':'/traveler-reviews/kareem-george/',
 'find-a-travel-advisor':'/find-a-travel-advisor/',
-'chateau-la-coste-art-architecture-provence':'/traveler-reviews/chateau-la-coste-art-architecture-provence/'}
+'chateau-la-coste-art-architecture-provence':'/traveler-reviews/chateau-la-coste-art-architecture-provence/',
+'10-reasons-to-go-to-provence-summer-2027':'/traveler-reviews/10-reasons-to-go-to-provence-summer-2027/'}
 views=[v for v in re.findall(r'<section data-view="([^"]+)"',sections) if v not in('city',)]
 for v in views: URLS.setdefault(v,'/'+v+'/')
 CITY={}
@@ -64,6 +65,7 @@ META={
 'kareem-george':("Provence in July: hotels, the Festival d'Avignon and lavender, by Kareem George","Luxury travel advisor Kareem George shares his favorite Provence hotels, the Avignon Festival, antiques markets and the lavender fields of Sault."),
 'find-a-travel-advisor':("Travel advisors for Provence and Marseille","Four travel advisors recommended for a trip to Provence: culture and classical music, families, river cruises, flights and luxury hotels."),
 'chateau-la-coste-art-architecture-provence':("Château La Coste: art and architecture in a Provence vineyard","Château La Coste near Aix-en-Provence is a working vineyard with art and architecture by Tadao Ando, Richard Rogers, Marc Newson and more."),
+'10-reasons-to-go-to-provence-summer-2027':("10 reasons to go to Provence in summer 2027","Ten reasons to spend summer 2027 in Marseille and Provence: food, hilltop villages, lavender, festivals, Roman monuments, cruises and a nonstop flight from Newark."),
 'why-marseille':("Why fly to Marseille for Provence","Marseille Provence Airport is 30 minutes from Aix-en-Provence and an hour from the Luberon. Why it is the closest gateway to Provence from the United States."),
 'airport':("Marseille Provence Airport (MRS) guide: arrivals, departures, transport","Step-by-step guide to arriving at and departing from Marseille Provence Airport: passport control, bags, taxis, trains, lounges and the flight to the United States."),
 'stay-and-dine':("Five-star hotels and MICHELIN Star restaurants in Provence","Where to stay and eat in Provence and on the Riviera, with drive times from Marseille Provence Airport."),
