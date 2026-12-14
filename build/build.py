@@ -157,7 +157,7 @@ R=asyncio.run(prerender())
 # ---------- write the site ----------
 os.makedirs(OUT,exist_ok=True)
 for n in os.listdir(OUT):
-    if n in('img','docs','advisors-preview'): continue  # advisors-preview is a hand-built page, not made by this script
+    if n in('img','docs','advisors-preview','provence-pro'): continue  # the advisor area (provence-pro, and the old advisors-preview redirect) is not made by this script
     q=os.path.join(OUT,n);shutil.rmtree(q) if os.path.isdir(q) else os.remove(q)
 os.makedirs(OUT+'/assets')
 open(OUT+'/assets/site.css','w',encoding='utf-8').write(re.sub(r'(?<![\w/.-])img/(?=[\w-]+\.)','/img/',css))
@@ -208,7 +208,8 @@ for k,r in R.items():
     path=OUT+URLS[k]+'index.html';os.makedirs(os.path.dirname(path),exist_ok=True)
     open(path,'w',encoding='utf-8').write(doc);pages.append((URLS[k],title,desc))
 os.makedirs(OUT+'/travel-advisors',exist_ok=True)
-open(OUT+'/travel-advisors/index.html','w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Advisor resources and training | Provence, nonstop.</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/advisors-preview/"><link rel="canonical" href="/advisors-preview/"></head><body><p><a href="/advisors-preview/">Advisor resources and training</a></p></body></html>')
+open(OUT+'/travel-advisors/index.html','w').write('<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Become a Provence Pro | Provence, nonstop.</title><meta name="robots" content="noindex"><meta http-equiv="refresh" content="0; url=/provence-pro/"><link rel="canonical" href="/provence-pro/"></head><body><p><a href="/provence-pro/">Become a Provence Pro</a></p></body></html>')
+pages.append(('/provence-pro/','Become a Provence Pro',''))
 open(OUT+'/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'<url><loc>{BASE}{u}</loc></url>\n' for u,_,_ in pages)+'</urlset>\n')
 open(OUT+'/robots.txt','w').write('User-agent: *\nAllow: /\n' if NOINDEX else f'User-agent: *\nAllow: /\n\nSitemap: {BASE}/sitemap.xml\n')
 open(OUT+'/_headers','w').write('/assets/*\n  Cache-Control: public, max-age=31536000, immutable\n/img/*\n  Cache-Control: public, max-age=2592000\n/advisors-preview/*\n  X-Robots-Tag: noindex, nofollow\n')

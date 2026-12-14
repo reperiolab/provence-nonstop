@@ -12,14 +12,15 @@ Read `EDITORIAL_GUIDELINES.md` before writing or editing any copy on this site. 
 - Facts need a source. Leave out what cannot be confirmed and flag it.
 - Credit the site to Reperio Studio.
 
-## Travel advisor area (`site/advisors-preview`)
+## Travel advisor area (`site/provence-pro`)
 
 - Advisors book in the GDS or their booking portals. No united.com links.
 - No Amex Fine Hotels + Resorts, no The Edit by Chase, no United Cruises or miles.
 - No hotel names in quiz questions or answers.
 - Meet & Greet does not include a car transfer.
 - The certification is called "Provence Pro" ("Become a Provence Pro"). Do not use "Specialist".
-- The page is generated from a source kept outside this repository. Do not edit `site/advisors-preview` by hand.
+- The page is generated from a source kept outside this repository. Do not edit `site/provence-pro` by hand. `site/advisors-preview` only redirects to it.
+- Its privacy policy and terms of use are in the page footer. Change them only on Louis's instruction.
 
 ## Working in this repository
 
