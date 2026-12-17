@@ -10,7 +10,7 @@ Read `EDITORIAL_GUIDELINES.md` before writing or editing any copy on this site. 
 - Say "joint venture with Lufthansa, SWISS, Austrian, Brussels Airlines and Air Canada", never "A++".
 - New things carry a "Brand new" tag.
 - Facts need a source. Leave out what cannot be confirmed and flag it.
-- Credit the site to Reperio Studio.
+- The footer credit is "Publisher: Reperio LLC" and nothing more. No links to Reperio, United or the airport in the footer.
 
 ## Travel advisor area (`site/provence-pro`)
 
