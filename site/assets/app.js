@@ -339,7 +339,7 @@ document.querySelectorAll('.mzg .pk').forEach(b=>b.addEventListener('click',()=>
 const D=JSON.parse(document.getElementById('dm-data').textContent),mq=window.matchMedia('(max-width:760px)');
 const R=30,off={r:[1,0],l:[-1,0],t:[0,-1],b:[0,1]};
 function drawM(svg){
- const W=500,H=650,a=[200,410],r=30,MP={Marseille:[245,500],'Aix-en-Provence':[300,350],Cassis:[345,545],Luberon:[240,245],Arles:[75,305],Avignon:[150,185],'Pont du Gard':[62,140],Camargue:[62,440],'Nîmes':[40,235],Cannes:[440,455],'Saint-Tropez':[438,562],'French Alps':[330,80],Nice:[445,345],'Verdon Gorge':[405,235]};
+ const W=500,H=650,a=[200,410],r=30,MP={Marseille:[245,500],'Aix-en-Provence':[300,350],Cassis:[345,545],Luberon:[240,245],Arles:[115,295],Montpellier:[58,348],Avignon:[150,185],'Pont du Gard':[62,140],Camargue:[80,455],'Nîmes':[40,235],Cannes:[440,455],'Saint-Tropez':[438,562],'French Alps':[330,80],Nice:[445,345],'Verdon Gorge':[405,235]};
  svg.setAttribute('viewBox','0 0 '+W+' '+H);
  let h='<rect class="land" width="'+W+'" height="'+H+'"/><path class="sea" d="M0,472C60,492 150,470 200,502S300,566 380,606C430,618 474,566 482,472S490,330 500,300L500,650L0,650Z"/><text class="dmsea" x="150" y="618" text-anchor="middle">Mediterranean Sea</text><text class="dmname" x="18" y="34">Paris</text><text class="dmtime" x="18" y="53">3 h by train</text>';
  let defs='',g='',ln='';
@@ -364,7 +364,7 @@ function draw(svg,small){
    m='<image href="'+p[4]+'" x="'+(x-R)+'" y="'+(y-R)+'" width="'+2*R+'" height="'+2*R+'" preserveAspectRatio="xMidYMid slice" clip-path="url(#'+id+')"/><circle class="dmring" cx="'+x+'" cy="'+y+'" r="'+R+'"/>'}
   else m='<circle class="dmdot" cx="'+x+'" cy="'+y+'" r="8"/>';
   let tx=x+o[0]*gap,ty,an=o[0]>0?'start':o[0]<0?'end':'middle';
-  if(o[1]<0)ty=y-gap-20;else if(o[1]>0)ty=y+gap+12;else ty=y-3;
+  if(o[1]<0)ty=y-gap-20;else if(o[1]>0)ty=y+gap+12;else ty=y-3;if(o[0]===0&&tx<60){tx=6;an='start'}
   g+='<g data-i="'+n+'">'+m+'<text class="dmname" x="'+tx+'" y="'+ty+'" text-anchor="'+an+'">'+p[0]+'</text><text class="dmtime" x="'+tx+'" y="'+(ty+19)+'" text-anchor="'+an+'">'+p[3]+'</text></g>'});
  const ar=small?24:19;
  h+='<defs>'+defs+'</defs>'+g+'<circle class="dmap" cx="'+a[0]+'" cy="'+a[1]+'" r="'+ar+'"/><text class="dmapt" x="'+a[0]+'" y="'+(a[1]+(small?6:4))+'" text-anchor="middle"'+(small?' style="font-size:16px"':'')+'>MRS</text>';
